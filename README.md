@@ -41,7 +41,7 @@ Foi construído com a qualidade e as funções que um estúdio de verdade usaria
 
 | Regra | Como aparece no código |
 | :--- | :--- |
-| **Duas pessoas reservam o mesmo horário e só uma consegue**, nem ao mesmo tempo. | A garantia está no **banco**: restrição de exclusão do PostgreSQL sobre intervalos (`tstzrange` + `btree_gist`), que também impede sobreposição entre serviços de durações diferentes. Testado com requisições simultâneas ([ADR 0002](docs/adr/0002-controle-de-concorrencia.md)). |
+| **Duas pessoas reservam o mesmo horário e só uma consegue**, nem ao mesmo tempo. | A garantia está no **banco**: restrição de exclusão do PostgreSQL sobre intervalos (`tstzrange` + `btree_gist`), que também impede sobreposição entre serviços de durações diferentes. Testado com operações concorrentes ([ADR 0002](docs/adr/0002-controle-de-concorrencia.md)). |
 | **Repetir um pedido não duplica a reserva.** | Se a resposta se perde e a pessoa tenta de novo, o mesmo pedido devolve a reserva que já existe, em vez de um conflito com a própria reserva. Qualquer diferença continua sendo conflito ([ADR 0035](docs/adr/0035-reserva-idempotente.md)). |
 | **Quem pode chamar o quê é decidido na API, não na tela.** | Uma **matriz perfil × rota gerada do contrato OpenAPI** roda no CI: rota nova sem regra declarada **quebra o build**. Recurso de outro usuário responde 404, igual ao inexistente. |
 | **O horário certo, inclusive no horário de verão.** | Tudo em UTC, com o fuso IANA do estúdio; horário que não existe ou é ambíguo é recusado com mensagem clara. |
@@ -203,6 +203,6 @@ The project holds 785 backend tests, 638 frontend tests, 19 browser tests, 79 op
 
 <div align="center">
 
-Projetado e desenvolvido por [Matheus Francisco](https://github.com/MatheusFranciscoLS).
+Idealizado e conduzido por [Matheus Francisco](https://github.com/MatheusFranciscoLS) · [Portfólio](https://matheusfranciscols.github.io/)
 
 </div>
