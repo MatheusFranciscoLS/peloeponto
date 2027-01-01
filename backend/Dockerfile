@@ -1,7 +1,7 @@
 # Imagem do backend (ADR 0013). Duas etapas: compila com o JDK e roda só com o JRE, como usuário comum (sem root).
 # Imagens base FIXADAS por digest (reprodutível). Para receber correções de segurança: docker pull eclipse-temurin:21-jdk (e 21-jre), copie o novo
 # Digest (docker image inspect --format '{{index .RepoDigests 0}}') para as duas linhas FROM, rode o CI e revise o PR.
-FROM eclipse-temurin:21-jdk@sha256:8ad118b146aa92da815b576441acd6b42b38236797ad0b6edc8c200b85bb0734 AS build
+FROM eclipse-temurin:21-jdk@sha256:a23dfdaf46f0fed2a5332565fe504fc02cfe0149ca68f6a58722ab96020cf68d AS build
 WORKDIR /app
 COPY .mvn .mvn
 COPY mvnw pom.xml ./
@@ -17,7 +17,7 @@ RUN chmod +x mvnw && \
 COPY src src
 RUN ./mvnw -B -q -DskipTests package && cp target/queuecare-api-*.jar /app/app.jar
 
-FROM eclipse-temurin:21-jre@sha256:d77e090ae1f6970c047b443c6f0a6c1358b0426d44432bb5a7753408cd43de0d
+FROM eclipse-temurin:21-jre@sha256:29a28010cbba870b62ada5c495c258393aef8476c9ba886059de4901024bbd6b
 RUN useradd --system --create-home --uid 10001 queuecare
 USER queuecare
 WORKDIR /home/queuecare
